@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="km">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>School Management System – ប្រព័ន្ធគ្រប់គ្រងសាលា</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#172554" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  </head>
+  <body>
+    <!-- ================= 3D INTRO ================= -->
+    <div id="intro">
+      <canvas id="scene"></canvas>
+      <div id="loader">
+        <div style="text-align: center">
+          <div class="spin"></div>
+          <div class="kh">កំពុងរៀបចំសាលារៀន 3D...</div>
+          <small style="color: #5273b4">Loading Angkor High School 3D</small>
+        </div>
+      </div>
+      <div class="in-hint" id="hint">
+        អូសដើម្បីបង្វិល · Scroll ដើម្បីពង្រីក · Drag to explore
+      </div>
+      <div class="in-badge">
+        <span id="inBadge"></span>
+        <div>
+          <b id="inKh">វិទ្យាល័យ អង្គរ</b
+          ><small id="inEn">ANGKOR HIGH SCHOOL</small>
+        </div>
+      </div>
+      <button class="in-skip" onclick="enterSystem()"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4 10 8-10 8V4ZM19 5v14"/></svg> រំលង Skip</button>
+      <button class="in-anim" id="animBtn" onclick="toggleAnim()">
+        បញ្ឈប់ Animation · Stop
+      </button>
+      <div class="in-bar">
+        <div>
+          <h1>ប្រព័ន្ធគ្រប់គ្រងវត្តមាន</h1>
+          <div class="sub">Smart Attendance System</div>
+          <div class="chips">
+            <span>Quality Education</span><span>Global Mindset</span
+            ><span>Bright Future</span>
+          </div>
+        </div>
+        <div class="num">
+          <b id="inCount">0</b
+          ><small>សិស្សបានចូលសាលា<br />Students in today</small>
+        </div>
+        <button class="in-go" onclick="enterSystem()"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.2-2 4-2 4s2.8-.5 4-2c.7-.8.7-2 0-2.7-.7-.7-1.9-.7-2.7.7Z"/><path d="m12 15-3-3c1.5-4.5 5.5-7.5 12-9-1.5 6.5-4.5 10.5-9 12Z"/><path d="M9 12H5l-2 3M12 15v4l-3 2"/></svg> ចូលប្រព័ន្ធ Enter</button>
+      </div>
+    </div>
+
+    <!-- ================= LOGIN ================= -->
+    <div id="login" style="display: none">
+      <div class="lg-left">
+        <div class="lg-title">
+          <div id="lgLogo"></div>
+          <div>
+            <h1>វិទ្យាល័យអង្គរ</h1>
+            <p>ANGKOR HIGH SCHOOL · ATTENDANCE SYSTEM</p>
+          </div>
+        </div>
+      </div>
+      <div class="lg-right">
+        <form class="lg-card" id="lgForm" onsubmit="return doLogin(event);">
+          <div
+            style="display: flex; justify-content: center"
+            id="lgCardLogo"
+          ></div>
+          <h2>សូមស្វាគមន៍ </h2>
+          <div class="sub kh">
+            ចូលប្រើប្រព័ន្ធគ្រប់គ្រងសាលា · Sign in to continue
+          </div>
+          <div class="lg-note">
+            សូមបញ្ចូលឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ · Use the account given by your school
+          </div>
+          <div class="fld">
+            <label>ឈ្មោះអ្នកប្រើ <small>Username</small></label>
+            <div class="inp-ic">
+              <span></span
+              ><input
+                class="inp"
+                id="lgU"
+                autocomplete="username"
+                placeholder="Username or Student ID"
+              />
+            </div>
+          </div>
+          <div class="fld">
+            <label>ពាក្យសម្ងាត់ <small>Password</small></label>
+            <div class="inp-ic">
+              <span></span
+              ><input
+                class="inp"
+                id="lgP"
+                type="password"
+                autocomplete="current-password"
+                placeholder="••••••••"
+              /><button
+                type="button"
+                class="eye"
+                onclick="
+                  const i = document.getElementById('lgP');
+                  i.type = i.type === 'password' ? 'text' : 'password';
+                "
+              >
+                
+              </button>
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin: 4px 0 12px;
+              font-size: 13px;
+            "
+          >
+            <span class="muted">Secure sign-in</span><span class="muted">v2.0</span>
+          </div>
+          <button class="lg-btn"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg> ចូលប្រើប្រាស់ Login</button>
+          <div class="lg-err" id="lgErr"></div>
+          <div class="lg-foot">© 2026 · Angkor High School</div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= APP ================= -->
+    <div id="app">
+      <aside class="side" id="side"></aside>
+      <div class="overlay" id="ovl" onclick="toggleSide(false)"></div>
+      <div class="main">
+        <div class="top">
+          <button class="hamb" onclick="toggleSide(true)" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+          <h2 id="ttl"></h2>
+          <span class="grow"></span>
+          <span class="clock" id="clock"></span>
+          <span class="muted" id="syncSt" style="font-size:12px"></span>
+          <div class="who" id="who"></div>
+          <button class="btn btn-s" onclick="changePassword()"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> Password</button>
+          <button class="btn btn-s" onclick="logout()" aria-label="Logout"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg> Logout</button>
+        </div>
+        <div class="page" id="page"></div>
+      </div>
+    </div>
+    <div id="modal"></div>
+    <div id="toasts"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
+    <script src="app.js"></script>
+    <script src="v2.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("PWA service worker:", err)));
+      }
+    </script>
+    <span class="live-badge" style="display:none">LIVE</span>
+
+<!-- CHRISTMAS EFFECT: paste this whole block into index.html, right before </body>.
+     Slow snow + decorated tree + top lights. Stops by itself after 26 December.
+     Optional: add  <script>window.XMAS={force:true}</script>  above it to test in any month. -->
+<script>
+(function () {
+  'use strict';
+
+  var cfg = { force: false, endDay: 26, snow: true, tree: true, lights: true, greeting: true, snowman: true, sleigh: true, hat: true, position: 'right' };
+  var user = window.XMAS || {};
+  for (var k in user) cfg[k] = user[k];
+
+  var now = new Date();
+  var inSeason = now.getMonth() === 11 && now.getDate() <= cfg.endDay;
+  if (!cfg.force && !inSeason) return;
+
+  if (window.console) console.log('Christmas effect is running');
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function store(key, val) {
+    try {
+      if (val === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, val);
+    } catch (e) { return null; }
+  }
+
+  /* ------------------------------------------------------------------ CSS */
+  var css = [
+    '#xm-root{position:fixed;inset:0;pointer-events:none;z-index:9990}',
+    '#xm-root[hidden]{display:none}',
+    '#xm-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}',
+
+    '#xm-lights{position:absolute;top:0;left:0;width:100%;height:24px;pointer-events:none}',
+
+    '#xm-tree{position:absolute;bottom:0;right:14px;width:130px;height:184px;pointer-events:none;',
+    '  transform-origin:50% 100%;animation:xm-sway 7s ease-in-out infinite}',
+    '#xm-tree.xm-left{left:14px;right:auto}',
+    '#xm-tree svg{display:block;width:100%;height:100%;overflow:visible}',
+    '@media (max-width:560px){#xm-tree{width:84px;height:119px;right:6px}#xm-tree.xm-left{left:6px;right:auto}}',
+
+    '.xm-bulb{animation:xm-twinkle 2s ease-in-out infinite}',
+    '.xm-star{transform-origin:60px 15px;animation:xm-star 2.6s ease-in-out infinite}',
+
+    '@keyframes xm-sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}',
+    '@keyframes xm-twinkle{0%,100%{opacity:.3}50%{opacity:1}}',
+    '@keyframes xm-star{0%,100%{filter:drop-shadow(0 0 2px #fde047);transform:scale(1)}',
+    '  50%{filter:drop-shadow(0 0 9px #facc15);transform:scale(1.12)}}',
+
+    '#xm-toggle{position:fixed;left:14px;bottom:14px;z-index:9999;width:40px;height:40px;border-radius:50%;',
+    '  border:1px solid #e2e8f0;background:#fff;color:#1d4ed8;display:grid;place-items:center;cursor:pointer;',
+    '  box-shadow:0 4px 14px rgba(15,23,42,.14);transition:opacity .2s,transform .2s}',
+    '#xm-toggle:hover{transform:scale(1.06)}',
+    '#xm-toggle:focus-visible{outline:3px solid rgba(29,78,216,.3);outline-offset:2px}',
+    '#xm-toggle.xm-off{opacity:.6;color:#64748b}',
+
+    '#xm-greet{position:fixed;top:66px;left:50%;z-index:9999;pointer-events:none;opacity:0;',
+    '  transform:translate(-50%,-8px);padding:10px 20px;border-radius:999px;background:#fff;',
+    '  border:1px solid #fecaca;color:#b91c1c;font-weight:600;white-space:nowrap;',
+    '  box-shadow:0 8px 24px rgba(15,23,42,.14);animation:xm-greet 7s ease forwards}',
+    '@keyframes xm-greet{0%{opacity:0;transform:translate(-50%,-8px)}10%{opacity:1;transform:translate(-50%,0)}',
+    '  85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}',
+
+    '#xm-snowman{position:absolute;bottom:0;right:152px;width:80px;height:120px;pointer-events:none;',
+    '  transform-origin:50% 100%;animation:xm-sway 5s ease-in-out infinite}',
+    '#xm-snowman.xm-left{left:152px;right:auto}',
+    '#xm-snowman svg{display:block;width:100%;height:100%;overflow:visible}',
+    '.xm-scarf{transform-origin:46px 46px;animation:xm-flap 2.2s ease-in-out infinite}',
+    '.xm-nose-glow{animation:xm-twinkle 1s ease-in-out infinite}',
+    '@keyframes xm-flap{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(9deg)}}',
+
+    '#xm-sleigh{position:absolute;top:34px;left:0;width:130px;height:56px;pointer-events:none;',
+    '  transform:translateX(-220px);animation:xm-fly 46s linear 4s infinite}',
+    '#xm-sleigh svg{display:block;width:100%;height:100%;overflow:visible;animation:xm-bob 1.6s ease-in-out infinite}',
+    '@keyframes xm-fly{0%{transform:translateX(-220px)}30%{transform:translateX(calc(100vw + 220px))}',
+    '  100%{transform:translateX(calc(100vw + 220px))}}',
+    '@keyframes xm-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}',
+    '.xm-hat{position:absolute;z-index:6;pointer-events:none;transform:rotate(-9deg);transform-origin:20% 90%;',
+    '  filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}',
+    '.xm-hat svg{display:block;width:100%;height:100%;overflow:visible}',
+    '.xm-pom{transform-origin:46px 26px;animation:xm-flap 2.4s ease-in-out infinite}',
+    'html.xm-hidden .xm-hat{display:none}',
+    '@media (max-width:560px){#xm-snowman{width:52px;height:78px;right:96px}#xm-snowman.xm-left{left:96px;right:auto}',
+    '  #xm-sleigh{width:88px;height:38px}}',
+
+    '@media (prefers-reduced-motion:reduce){#xm-tree,#xm-snowman,.xm-scarf,.xm-pom,.xm-nose-glow,.xm-bulb,.xm-star,#xm-greet{animation:none}#xm-greet{opacity:1}#xm-sleigh{display:none}}'
+  ].join('\n');
+
+  var style = document.createElement('style');
+  style.setAttribute('data-km-skip', '');
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  /* ----------------------------------------------------------------- DOM */
+  var root = document.createElement('div');
+  root.id = 'xm-root';
+  root.setAttribute('data-km-skip', '');
+  root.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(root);
+
+  /* ---------------------------------------------------------------- tree */
+  function starPoints(cx, cy, R, r) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var a = -Math.PI / 2 + i * Math.PI / 5;
+      var rad = i % 2 ? r : R;
+      pts.push((cx + Math.cos(a) * rad).toFixed(1) + ',' + (cy + Math.sin(a) * rad).toFixed(1));
+    }
+    return pts.join(' ');
+  }
+
+  function buildTree() {
+    var bulbs = [
+      [60, 38, '#facc15'], [49, 56, '#ef4444'], [71, 56, '#3b82f6'],
+      [50, 66, '#f472b6'], [70, 66, '#facc15'], [60, 82, '#ef4444'],
+      [38, 88, '#3b82f6'], [82, 88, '#f97316'], [42, 108, '#facc15'],
+      [78, 108, '#f472b6'], [60, 120, '#3b82f6'], [24, 132, '#ef4444'], [96, 132, '#facc15']
+    ];
+    var balls = [
+      [60, 56, '#dc2626'], [60, 96, '#2563eb'], [46, 124, '#dc2626'],
+      [74, 124, '#facc15'], [86, 116, '#2563eb'], [36, 118, '#facc15']
+    ];
+
+    var s = '<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">';
+    // ground snow + trunk
+    s += '<ellipse cx="60" cy="161" rx="54" ry="7" fill="#fff" stroke="rgba(100,150,220,.45)"/>';
+    s += '<rect x="52" y="140" width="16" height="20" rx="2" fill="#7c4a21"/>';
+    // tiers
+    [['60,22 86,66 34,66', '#25913f'], ['60,44 96,102 24,102', '#1b7f35'], ['60,70 108,142 12,142', '#146b2b']]
+      .forEach(function (t) {
+        s += '<polygon points="' + t[0] + '" fill="' + t[1] + '" stroke="' + t[1] +
+          '" stroke-width="6" stroke-linejoin="round"/>';
+      });
+    // ornament balls
+    balls.forEach(function (b) {
+      s += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="4.2" fill="' + b[2] + '"/>';
+      s += '<circle cx="' + (b[0] - 1.4) + '" cy="' + (b[1] - 1.5) + '" r="1.1" fill="#fff" opacity=".75"/>';
+    });
+    // twinkling lights
+    bulbs.forEach(function (b, i) {
+      var dur = (1.5 + (i % 5) * 0.35).toFixed(2);
+      var delay = (i * 0.29).toFixed(2);
+      s += '<g class="xm-bulb" style="animation-duration:' + dur + 's;animation-delay:-' + delay + 's">' +
+        '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="6.5" fill="' + b[2] + '" opacity=".28"/>' +
+        '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="2.8" fill="' + b[2] + '"/></g>';
+    });
+    // star
+    s += '<polygon class="xm-star" points="' + starPoints(60, 15, 11, 4.6) + '" fill="#facc15" ' +
+      'stroke="#f59e0b" stroke-width="1" stroke-linejoin="round"/>';
+    // gifts
+    s += '<rect x="8" y="146" width="22" height="14" rx="1.5" fill="#dc2626"/>' +
+      '<rect x="17" y="146" width="4" height="14" fill="#facc15"/>' +
+      '<rect x="8" y="151" width="22" height="3" fill="#facc15"/>' +
+      '<circle cx="16" cy="144" r="2.6" fill="#facc15"/><circle cx="22" cy="144" r="2.6" fill="#facc15"/>';
+    s += '<rect x="92" y="149" width="18" height="11" rx="1.5" fill="#2563eb"/>' +
+      '<rect x="99" y="149" width="4" height="11" fill="#f8fafc"/>' +
+      '<rect x="92" y="153" width="18" height="2.6" fill="#f8fafc"/>';
+    s += '</svg>';
+    return s;
+  }
+
+  var tree = null;
+  if (cfg.tree) {
+    tree = document.createElement('div');
+    tree.id = 'xm-tree';
+    if (cfg.position === 'left') tree.className = 'xm-left';
+    tree.innerHTML = buildTree();
+    root.appendChild(tree);
+  }
+
+  /* ------------------------------------------------------------ snowman */
+  function buildSnowman() {
+    var line = 'fill="#fff" stroke="#9db8e6" stroke-width="1.5"';
+    var s = '<svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">';
+    s += '<ellipse cx="40" cy="115" rx="34" ry="5" fill="#fff" stroke="rgba(100,150,220,.45)"/>';
+    // arms (behind body)
+    s += '<g stroke="#7c4a21" stroke-width="2.6" stroke-linecap="round" fill="none">' +
+      '<path d="M22 62 L5 50 M9 52 L4 46 M9 52 L3 54"/>' +
+      '<path d="M58 62 L75 47 M71 50 L77 44 M71 50 L77 53"/></g>';
+    // body, middle, head
+    s += '<circle cx="40" cy="92" r="23" ' + line + '/>';
+    s += '<circle cx="40" cy="60" r="17" ' + line + '/>';
+    s += '<circle cx="40" cy="33" r="13" ' + line + '/>';
+    // hat
+    s += '<rect x="26" y="19" width="28" height="4" rx="2" fill="#111827"/>' +
+      '<rect x="31" y="5" width="18" height="15" rx="2" fill="#1f2937"/>' +
+      '<rect x="31" y="14" width="18" height="3.5" fill="#dc2626"/>';
+    // face
+    s += '<circle cx="35.5" cy="30" r="1.6" fill="#1f2937"/><circle cx="44.5" cy="30" r="1.6" fill="#1f2937"/>';
+    s += '<polygon points="40,33 53,36.5 40,38" fill="#f97316"/>';
+    [[34, 40], [36.6, 42], [40, 42.6], [43.4, 42], [46, 40]].forEach(function (p) {
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r=".9" fill="#1f2937"/>';
+    });
+    // scarf
+    s += '<rect x="27" y="43" width="26" height="6" rx="3" fill="#dc2626"/>';
+    s += '<g class="xm-scarf"><rect x="44" y="46" width="7" height="17" rx="2" fill="#b91c1c"/>' +
+      '<rect x="44" y="52" width="7" height="2.5" fill="#fecaca"/></g>';
+    // buttons
+    [[40, 58], [40, 66], [40, 84], [40, 94]].forEach(function (p) {
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="#1f2937"/>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  if (cfg.snowman) {
+    var snowman = document.createElement('div');
+    snowman.id = 'xm-snowman';
+    if (cfg.position === 'left') snowman.className = 'xm-left';
+    snowman.innerHTML = buildSnowman();
+    root.appendChild(snowman);
+  }
+
+  /* ------------------------------------------------------ Santa's sleigh */
+  function buildSleigh() {
+    var s = '<svg viewBox="0 0 130 56" xmlns="http://www.w3.org/2000/svg">';
+    // reins
+    s += '<path d="M46 30 Q54 34 62 36" stroke="#475569" stroke-width="1.2" fill="none"/>';
+    // reindeer
+    s += '<g stroke="#92400e" stroke-width="2.4" stroke-linecap="round">' +
+      '<path d="M18 38 L12 48 M24 39 L24 49 M34 39 L40 48 M38 38 L46 46"/></g>';
+    s += '<ellipse cx="30" cy="34" rx="13" ry="7" fill="#b45309"/>';
+    s += '<path d="M40 30 L46 24" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>';
+    s += '<circle cx="48" cy="23" r="5" fill="#b45309"/>';
+    s += '<path d="M47 19 L45 11 M45 14 L41 11 M50 19 L53 11 M52 14 L56 12" stroke="#78350f" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
+    s += '<circle cx="52.5" cy="24.5" r="2.2" fill="#ef4444"/>' +
+      '<circle class="xm-nose-glow" cx="52.5" cy="24.5" r="5" fill="#ef4444" opacity=".35"/>';
+    s += '<circle cx="48.5" cy="21.5" r="1" fill="#1f2937"/>';
+    // gift sack
+    s += '<circle cx="101" cy="28" r="9" fill="#7c4a21"/><rect x="97" y="18" width="8" height="4" rx="2" fill="#a16207"/>';
+    // sleigh
+    s += '<path d="M62 30 L106 30 Q116 30 113 39 Q111 45 103 45 L68 45 Q59 45 62 37 Z" fill="#dc2626"/>';
+    s += '<path d="M62 37 L112 37" stroke="#facc15" stroke-width="1.6"/>';
+    s += '<path d="M56 52 L108 52 Q118 52 119 40" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" fill="none"/>';
+    s += '<path d="M70 52 L70 45 M96 52 L96 45" stroke="#facc15" stroke-width="2"/>';
+    // Santa
+    s += '<rect x="76" y="24" width="16" height="12" rx="4" fill="#dc2626"/>';
+    s += '<circle cx="84" cy="20" r="5.2" fill="#fcd9b6"/>';
+    s += '<path d="M78.5 24 Q84 33 89.5 24 Z" fill="#fff"/>';
+    s += '<path d="M78.6 18.6 L84 7 L89.6 18.6 Z" fill="#dc2626"/><circle cx="84.4" cy="7" r="2.4" fill="#fff"/>';
+    s += '<rect x="78.2" y="17.2" width="11.6" height="2.6" rx="1.3" fill="#fff"/>';
+    s += '</svg>';
+    return s;
+  }
+
+  if (cfg.sleigh && !reduceMotion) {
+    var sleigh = document.createElement('div');
+    sleigh.id = 'xm-sleigh';
+    sleigh.innerHTML = buildSleigh();
+    root.appendChild(sleigh);
+  }
+
+  /* ------------------------------------- Santa hat on the sidebar logo */
+  function hatSvg() {
+    return '<svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">' +
+      '<path d="M9 31 Q12 8 32 6 Q48 5 53 24 L49 31 Z" fill="#dc2626"/>' +
+      '<path d="M20 12 Q30 8 40 12" stroke="#ef4444" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>' +
+      '<rect x="4" y="27" width="50" height="9" rx="4.5" fill="#fff" stroke="#cbd5e1"/>' +
+      '<g class="xm-pom"><circle cx="53" cy="26" r="5.5" fill="#fff" stroke="#cbd5e1"/></g></svg>';
+  }
+
+  function findLogo(side) {
+    var sr = side.getBoundingClientRect();
+    var all = side.querySelectorAll('img,svg,div,span');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.closest && el.closest('.xm-hat')) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width >= 28 && r.width <= 90 && Math.abs(r.width - r.height) < 14 &&
+          r.top - sr.top < 110 && !(el.textContent || '').trim()) return el;
+    }
+    return null;
+  }
+
+  function addHat() {
+    var side = document.getElementById('side');
+    if (!side || side.querySelector('.xm-hat')) return;
+    var logo = findLogo(side);
+    if (!logo || !logo.parentNode) return;
+    var parent = logo.parentNode;
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+    var lr = logo.getBoundingClientRect(), pr = parent.getBoundingClientRect();
+    var w = lr.width * 0.95, h = w * 0.66;
+    var hat = document.createElement('div');
+    hat.className = 'xm-hat';
+    hat.setAttribute('data-km-skip', '');
+    hat.setAttribute('aria-hidden', 'true');
+    hat.style.width = w + 'px';
+    hat.style.height = h + 'px';
+    hat.style.left = (lr.left - pr.left + lr.width * 0.06) + 'px';
+    hat.style.top = (lr.top - pr.top - h * 0.5) + 'px';
+    hat.innerHTML = hatSvg();
+    parent.appendChild(hat);
+  }
+
+  if (cfg.hat) {
+    var hatTimer = 0;
+    var queueHat = function () { clearTimeout(hatTimer); hatTimer = setTimeout(addHat, 120); };
+    var watch = function () {
+      var side = document.getElementById('side');
+      if (!side) { setTimeout(watch, 400); return; }
+      new MutationObserver(queueHat).observe(side, { childList: true, subtree: true });
+      queueHat();
+    };
+    watch();
+    window.addEventListener('resize', function () {
+      var old = document.querySelector('.xm-hat');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      queueHat();
+    });
+  }
+
+  /* -------------------------------------------------------- string lights */
+  var lights = null;
+  var LIGHT_COLORS = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#f472b6', '#f97316'];
+
+  function buildLights() {
+    var w = window.innerWidth;
+    var gap = w < 560 ? 36 : 46;
+    var n = Math.ceil(w / gap);
+    var path = 'M0,2';
+    var bulbs = '';
+    for (var i = 0; i < n; i++) {
+      var x0 = i * gap, x1 = (i + 1) * gap, mid = x0 + gap / 2;
+      path += ' Q' + mid + ',16 ' + x1 + ',2';
+      var c = LIGHT_COLORS[i % LIGHT_COLORS.length];
+      var dur = (1.6 + (i % 4) * 0.4).toFixed(2);
+      var delay = (i * 0.23).toFixed(2);
+      bulbs += '<g class="xm-bulb" style="animation-duration:' + dur + 's;animation-delay:-' + delay + 's">' +
+        '<circle cx="' + mid + '" cy="13" r="6.5" fill="' + c + '" opacity=".25"/>' +
+        '<rect x="' + (mid - 1.4) + '" y="8.5" width="2.8" height="3" rx=".6" fill="#475569"/>' +
+        '<ellipse cx="' + mid + '" cy="14" rx="3" ry="4" fill="' + c + '"/></g>';
+    }
+    lights.setAttribute('viewBox', '0 0 ' + w + ' 24');
+    lights.innerHTML = '<path d="' + path + '" fill="none" stroke="#475569" stroke-width="1.2"/>' + bulbs;
+  }
+
+  if (cfg.lights) {
+    lights = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    lights.id = 'xm-lights';
+    lights.setAttribute('preserveAspectRatio', 'none');
+    root.appendChild(lights);
+    buildLights();
+  }
+
+  /* ------------------------------------------------------------------ snow */
+  var canvas = null, ctx = null, flakes = [], raf = 0, lastT = 0, W = 0, H = 0;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function makeFlake(randomY) {
+    var r = rand(1.3, 3.8);
+    return {
+      bx: rand(0, W),
+      y: randomY ? rand(-H, H) : rand(-30, -4),
+      r: r,
+      v: 22 + r * 9,            // pixels per second: slow and gentle
+      amp: rand(10, 30),
+      freq: rand(0.3, 0.8),
+      ph: rand(0, Math.PI * 2),
+      a: rand(0.65, 0.95)
+    };
+  }
+
+  function sizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.max(30, Math.min(110, Math.floor(W * H / 14000)));
+    while (flakes.length < count) flakes.push(makeFlake(true));
+    flakes.length = count;
+  }
+
+  function frame(t) {
+    var dt = Math.min((t - lastT) / 1000, 0.05);
+    lastT = t;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v * dt;
+      if (f.y - f.r > H) { flakes[i] = f = makeFlake(false); }
+      var x = f.bx + Math.sin(t / 1000 * f.freq + f.ph) * f.amp;
+      // soft blue halo so flakes stay visible on a white page, then the white core
+      ctx.globalAlpha = f.a * 0.55;
+      ctx.fillStyle = '#9db8e6';
+      ctx.beginPath(); ctx.arc(x, f.y, f.r + 1.1, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = f.a;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+
+  function startSnow() {
+    if (!canvas || raf) return;
+    lastT = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  function stopSnow() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    if (ctx) ctx.clearRect(0, 0, W, H);
+  }
+
+  if (cfg.snow && !reduceMotion) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'xm-snow';
+    root.insertBefore(canvas, root.firstChild);
+    ctx = canvas.getContext('2d');
+    sizeCanvas();
+  }
+
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (canvas) sizeCanvas();
+      if (lights) buildLights();
+    }, 150);
+  });
+
+  /* ---------------------------------------------------------------- toggle */
+  var toggle = document.createElement('button');
+  toggle.id = 'xm-toggle';
+  toggle.type = 'button';
+  toggle.setAttribute('data-km-skip', '');
+  toggle.innerHTML =
+    '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17"/>' +
+    '<path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2"/></svg>';
+  if (cfg.position !== 'left') { /* button stays bottom-left; tree is bottom-right */ }
+  else toggle.style.left = 'auto', toggle.style.right = '14px';
+  document.body.appendChild(toggle);
+
+  function setOn(on) {
+    root.hidden = !on;
+    document.documentElement.classList.toggle('xm-hidden', !on);
+    toggle.classList.toggle('xm-off', !on);
+    toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var label = on ? 'បិទបុណ្យណូអែល' : 'បើកបុណ្យណូអែល';
+    toggle.title = label;
+    toggle.setAttribute('aria-label', label);
+    if (on) startSnow(); else stopSnow();
+    store('xmas-off', on ? '0' : '1');
+  }
+
+  toggle.addEventListener('click', function () { setOn(root.hidden); });
+  setOn(store('xmas-off') !== '1');
+
+  /* -------------------------------------------------------------- greeting */
+  if (cfg.greeting && !root.hidden) {
+    var seen = false;
+    try { seen = sessionStorage.getItem('xmas-greeted') === '1'; sessionStorage.setItem('xmas-greeted', '1'); } catch (e) {}
+    if (!seen) {
+      var g = document.createElement('div');
+      g.id = 'xm-greet';
+      g.setAttribute('data-km-skip', '');
+      g.textContent = 'ណូអែលរីករាយ';
+      document.body.appendChild(g);
+      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 7500);
+    }
+  }
+})();
+
+</script>
+  </body>
+</html>
